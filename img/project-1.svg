@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" width="800" height="450" role="img" aria-label="AgriGen-Predict">
+  <defs>
+    <linearGradient id="g10" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="hsl(150,62%,38%)"/>
+      <stop offset="1" stop-color="hsl(188,58%,58%)"/>
+    </linearGradient>
+    <clipPath id="c10"><rect width="800" height="450"/></clipPath>
+  </defs>
+  <g clip-path="url(#c10)">
+    <rect width="800" height="450" fill="url(#g10)"/>
+    <circle cx="545" cy="-24" r="163" fill="hsl(330,45%,72%)" opacity="0.2"/>
+    <rect x="-25" y="65" width="344" height="172" rx="43" fill="hsl(188,58%,58%)" opacity="0.26"/>
+    <path d="M244 294 l95 47 l-47 95 z" fill="#ffffff" opacity="0.11"/>
+    <circle cx="461" cy="127" r="73" fill="hsl(330,45%,72%)" opacity="0.15"/>
+    <rect x="723" y="144" width="130" height="65" rx="16" fill="hsl(188,58%,58%)" opacity="0.18"/>
+    <path d="M102 268 l144 72 l-72 144 z" fill="#ffffff" opacity="0.18"/>
+    <circle cx="250" cy="383" r="226" fill="hsl(330,45%,72%)" opacity="0.15"/>
+  </g>
+</svg>

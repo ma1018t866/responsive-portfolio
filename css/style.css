@@ -1,0 +1,822 @@
+/* =========================================================
+   Портфолио Мансура Жумажанова
+   Один файл стилей на весь сайт.
+   Оглавление:
+   01. Токены дизайна (переменные) и темы
+   02. Базовые стили и типографика
+   03. Утилиты и сетка
+   04. Шапка и навигация (десктоп -> бургер)
+   05. Нижняя панель (только мобильная)
+   06. Кнопки, теги, формы
+   07. Hero (текст поверх фото -> текст под фото)
+   08. Карточки проектов (3 колонки -> карусель)
+   09. Внутренние страницы: фильтры, «Обо мне», контакты
+   10. Подвал (4 колонки -> аккордеон)
+   11. Доступность и печать
+   ========================================================= */
+
+/* ---------- 01. Токены дизайна и темы ---------- */
+:root {
+  --bg: #ffffff;
+  --surface: #f6f7f9;
+  --surface-2: #eef0f4;
+  --text: #14181f;
+  --muted: #5c6673;
+  --border: #dfe3ea;
+  --accent: #1f5fd8;
+  --accent-ink: #ffffff;
+  --focus: #0a58ff;
+
+  --radius: 12px;
+  --radius-sm: 8px;
+  --shadow: 0 1px 2px rgba(20, 24, 31, .06), 0 8px 24px rgba(20, 24, 31, .06);
+  --container: 1140px;
+  --step: 1rem;
+
+  --font: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+}
+
+/* Тёмная тема: по системной настройке... */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0f1319;
+    --surface: #161b23;
+    --surface-2: #1d232d;
+    --text: #e8ecf2;
+    --muted: #9aa5b3;
+    --border: #2a323d;
+    --accent: #6ea1ff;
+    --accent-ink: #0f1319;
+    --focus: #8fb4ff;
+    --shadow: 0 1px 2px rgba(0, 0, 0, .4), 0 8px 24px rgba(0, 0, 0, .35);
+  }
+}
+
+/* ...и по ручному выбору пользователя (кнопка в шапке) */
+:root[data-theme="dark"] {
+  --bg: #0f1319;
+  --surface: #161b23;
+  --surface-2: #1d232d;
+  --text: #e8ecf2;
+  --muted: #9aa5b3;
+  --border: #2a323d;
+  --accent: #6ea1ff;
+  --accent-ink: #0f1319;
+  --focus: #8fb4ff;
+  --shadow: 0 1px 2px rgba(0, 0, 0, .4), 0 8px 24px rgba(0, 0, 0, .35);
+}
+
+/* ---------- 02. База и типографика ---------- */
+*,
+*::before,
+*::after { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  margin: 0;
+  padding: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font);
+  font-size: 17px;
+  line-height: 1.65;
+  -webkit-text-size-adjust: 100%;
+}
+
+h1, h2, h3 {
+  line-height: 1.2;
+  margin: 0 0 .5em;
+  letter-spacing: -.02em;
+}
+
+/* Плавная типографика: размер зависит от ширины экрана */
+h1 { font-size: clamp(1.9rem, 1.3rem + 2.6vw, 3.1rem); }
+h2 { font-size: clamp(1.4rem, 1.1rem + 1.3vw, 2rem); }
+h3 { font-size: 1.12rem; }
+
+p { margin: 0 0 1em; }
+
+a {
+  color: var(--accent);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+}
+a:hover { text-decoration-thickness: 2px; }
+
+img {
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+
+hr {
+  border: 0;
+  border-top: 1px solid var(--border);
+  margin: 2.5rem 0;
+}
+
+/* ---------- 03. Утилиты и сетка ---------- */
+.container {
+  width: 100%;
+  max-width: var(--container);
+  margin-inline: auto;
+  padding-inline: 20px;
+}
+
+.section { padding: clamp(2.5rem, 1.5rem + 4vw, 5rem) 0; }
+.section--tinted { background: var(--surface); }
+
+.section__head {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .5rem 1rem;
+  align-items: baseline;
+  justify-content: space-between;
+  margin-bottom: 1.6rem;
+}
+
+.lede {
+  font-size: 1.08rem;
+  color: var(--muted);
+  max-width: 62ch;
+}
+
+.eyebrow {
+  font-size: .82rem;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin: 0 0 .6rem;
+}
+
+.breadcrumbs {
+  font-size: .9rem;
+  color: var(--muted);
+  padding: 1rem 0 0;
+}
+.breadcrumbs ol {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: .4rem;
+  margin: 0;
+  padding: 0;
+}
+.breadcrumbs li + li::before {
+  content: "›";
+  margin-right: .4rem;
+  color: var(--border);
+}
+/* На узком экране длинная цепочка не помещается — оставляем только шаг назад */
+.breadcrumbs .crumb-full { display: none; }
+@media (min-width: 700px) {
+  .breadcrumbs .crumb-full { display: inline; }
+  .breadcrumbs .crumb-short { display: none; }
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.skip-link {
+  position: absolute;
+  left: 12px;
+  top: -60px;
+  z-index: 100;
+  background: var(--accent);
+  color: var(--accent-ink);
+  padding: .6rem 1rem;
+  border-radius: 0 0 var(--radius-sm) var(--radius-sm);
+  transition: top .15s ease-in-out;
+}
+.skip-link:focus { top: 0; }
+
+/* ---------- 04. Шапка и навигация ---------- */
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  background: color-mix(in srgb, var(--bg) 88%, transparent);
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid var(--border);
+}
+
+.site-header__inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  min-height: 64px;
+}
+
+.logo {
+  font-weight: 700;
+  font-size: 1.05rem;
+  letter-spacing: -.01em;
+  color: var(--text);
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  gap: .55rem;
+}
+.logo__mark {
+  width: 30px;
+  height: 30px;
+  display: grid;
+  place-items: center;
+  border-radius: 9px;
+  background: var(--accent);
+  color: var(--accent-ink);
+  font-size: .85rem;
+  font-weight: 700;
+}
+
+.header-tools {
+  display: flex;
+  align-items: center;
+  gap: .5rem;
+}
+
+.nav {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.nav__list {
+  list-style: none;
+  display: flex;
+  align-items: center;
+  gap: .35rem;
+  margin: 0;
+  padding: 0;
+  white-space: nowrap;
+}
+.nav__list a {
+  display: block;
+  padding: .5rem .75rem;
+  border-radius: var(--radius-sm);
+  color: var(--text);
+  text-decoration: none;
+  font-size: .97rem;
+}
+.nav__list a:hover { background: var(--surface-2); }
+.nav__list a[aria-current="page"] {
+  color: var(--accent);
+  font-weight: 600;
+}
+
+.nav-toggle,
+.theme-toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: .4rem;
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0 .6rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: var(--bg);
+  color: var(--text);
+  font: inherit;
+  font-size: .9rem;
+  cursor: pointer;
+}
+.nav-toggle:hover,
+.theme-toggle:hover { background: var(--surface-2); }
+.nav-toggle { display: none; }
+
+.nav-toggle__bars {
+  position: relative;
+  width: 20px;
+  height: 2px;
+  background: currentColor;
+  border-radius: 2px;
+}
+.nav-toggle__bars::before,
+.nav-toggle__bars::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  width: 20px;
+  height: 2px;
+  background: currentColor;
+  border-radius: 2px;
+}
+.nav-toggle__bars::before { top: -6px; }
+.nav-toggle__bars::after { top: 6px; }
+
+/* Мобильная навигация: горизонтальное меню превращается в полноэкранный список */
+@media (max-width: 767px) {
+  .nav-toggle { display: inline-flex; }
+
+  .nav {
+    display: block;
+    position: fixed;
+    inset: 64px 0 0;
+    background: var(--bg);
+    padding: 1.25rem 20px 6rem;
+    overflow-y: auto;
+    transform: translateY(-8px);
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity .18s ease, transform .18s ease, visibility .18s;
+  }
+  .nav[data-open="true"] {
+    transform: none;
+    opacity: 1;
+    visibility: visible;
+  }
+  .nav__list {
+    flex-direction: column;
+    align-items: stretch;
+    gap: .25rem;
+  }
+  .nav__list a {
+    padding: .95rem .75rem;   /* зона нажатия >= 44px */
+    font-size: 1.25rem;
+    font-weight: 600;
+    border-bottom: 1px solid var(--border);
+    border-radius: 0;
+  }
+  .nav .btn { margin-top: 1.25rem; width: 100%; }
+}
+
+/* ---------- 05. Нижняя панель (только телефон) ---------- */
+.tabbar {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 60;
+  display: flex;
+  background: var(--bg);
+  border-top: 1px solid var(--border);
+  padding-bottom: env(safe-area-inset-bottom);
+}
+.tabbar a {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  padding: .5rem 0 .55rem;
+  min-height: 52px;
+  font-size: .7rem;
+  color: var(--muted);
+  text-decoration: none;
+}
+.tabbar a[aria-current="page"] { color: var(--accent); }
+.tabbar svg { width: 22px; height: 22px; }
+
+@media (min-width: 768px) {
+  .tabbar { display: none; }
+}
+@media (max-width: 767px) {
+  body { padding-bottom: 56px; }
+}
+
+/* ---------- 06. Кнопки, теги, формы ---------- */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: .45rem;
+  min-height: 44px;
+  padding: .6rem 1.15rem;
+  border: 1px solid var(--accent);
+  border-radius: var(--radius-sm);
+  background: var(--accent);
+  color: var(--accent-ink);
+  font: inherit;
+  font-weight: 600;
+  font-size: .97rem;
+  text-decoration: none;
+  cursor: pointer;
+}
+.btn:hover { filter: brightness(1.08); }
+.btn--ghost {
+  background: transparent;
+  color: var(--text);
+  border-color: var(--border);
+}
+.btn--ghost:hover { background: var(--surface-2); }
+.btn--block { width: 100%; }
+
+.tags {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: .45rem;
+  margin: 1rem 0 0;
+  padding: 0;
+}
+.tags li {
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  padding: .25rem .8rem;
+  font-size: .85rem;
+  color: var(--muted);
+  background: var(--bg);
+}
+
+.field { margin-bottom: 1.1rem; }
+.field label {
+  display: block;
+  font-weight: 600;
+  font-size: .93rem;
+  margin-bottom: .35rem;
+}
+.field .hint {
+  display: block;
+  font-size: .84rem;
+  color: var(--muted);
+  margin-bottom: .35rem;
+}
+.field input,
+.field select,
+.field textarea {
+  width: 100%;
+  min-height: 46px;
+  padding: .6rem .75rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: var(--bg);
+  color: var(--text);
+  font: inherit;
+  font-size: 1rem;
+}
+.field textarea { min-height: 140px; resize: vertical; }
+.field--check {
+  display: flex;
+  gap: .6rem;
+  align-items: flex-start;
+}
+.field--check input {
+  width: 20px;
+  min-height: 20px;
+  height: 20px;
+  margin-top: .35rem;
+  flex: 0 0 auto;
+}
+.field--check label { font-weight: 400; }
+
+.error {
+  display: block;
+  min-height: 1.2em;
+  margin-top: .3rem;
+  font-size: .86rem;
+  color: #c0392b;
+}
+:root[data-theme="dark"] .error { color: #ff9b8f; }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .error { color: #ff9b8f; }
+}
+.field input[aria-invalid="true"],
+.field textarea[aria-invalid="true"],
+.field select[aria-invalid="true"] { border-color: #c0392b; }
+
+dialog {
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 1.75rem;
+  max-width: 420px;
+  width: calc(100% - 2rem);
+  background: var(--bg);
+  color: var(--text);
+  box-shadow: var(--shadow);
+}
+dialog::backdrop { background: rgba(10, 14, 20, .55); }
+
+/* ---------- 07. Hero ---------- */
+.hero { border-bottom: 1px solid var(--border); }
+
+.hero__grid { display: grid; }
+
+.hero__media {
+  border-radius: var(--radius);
+  overflow: hidden;
+  background: var(--surface-2);
+}
+.hero__media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.hero__body { padding: 2rem 0 0; }
+.hero__actions {
+  display: flex;
+  flex-direction: column;
+  gap: .6rem;
+  margin-top: 1.4rem;
+}
+
+/* Телефон: сначала картинка, текст ПОД ней, кнопки друг под другом */
+@media (max-width: 767px) {
+  .hero { padding-bottom: 2rem; }
+  .hero__media { height: 190px; margin-top: 1.25rem; }
+}
+
+/* Большой экран: текст ложится ПОВЕРХ широкого изображения, кнопки в ряд */
+@media (min-width: 768px) {
+  .hero__grid {
+    grid-template-columns: 1fr;
+    align-items: center;
+    min-height: 420px;
+  }
+  .hero__media,
+  .hero__body {
+    grid-area: 1 / 1;
+  }
+  .hero__media { height: 100%; }
+  .hero__media::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+  }
+  .hero__media {
+    position: relative;
+    margin: 2rem 0;
+  }
+  .hero__media img { position: relative; }
+  .hero__body {
+    position: relative;
+    z-index: 2;
+    padding: 2.5rem;
+    max-width: 620px;
+    margin: 2rem;
+    background: color-mix(in srgb, var(--bg) 82%, transparent);
+    backdrop-filter: blur(6px);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+  }
+  .hero__actions {
+    flex-direction: row;
+    align-items: center;
+  }
+}
+
+/* ---------- 08. Карточки проектов ---------- */
+.cards {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 1.1rem;
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  overflow: hidden;
+  box-shadow: var(--shadow);
+}
+.card__media {
+  aspect-ratio: 16 / 9;
+  background: var(--surface-2);
+}
+.card__media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.card__body { padding: 1rem 1.1rem 1.25rem; }
+.card__body h3 { margin-bottom: .35rem; }
+.card__body h3 a { color: var(--text); text-decoration: none; }
+.card__body h3 a:hover { color: var(--accent); text-decoration: underline; }
+.card__meta {
+  font-size: .82rem;
+  color: var(--muted);
+  margin: 0 0 .5rem;
+  text-transform: uppercase;
+  letter-spacing: .08em;
+}
+.card p { margin: 0; color: var(--muted); font-size: .96rem; }
+
+/* Телефон: сетка превращается в карусель со свайпом */
+@media (max-width: 599px) {
+  .cards--carousel {
+    grid-auto-flow: column;
+    grid-auto-columns: 78%;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    padding-bottom: .75rem;
+    scrollbar-width: thin;
+  }
+  .cards--carousel .card { scroll-snap-align: start; }
+  .swipe-hint { display: block; }
+}
+.swipe-hint {
+  display: none;
+  text-align: center;
+  font-size: .85rem;
+  color: var(--muted);
+  margin: .25rem 0 0;
+}
+
+@media (min-width: 600px) {
+  .cards { grid-template-columns: repeat(2, 1fr); }
+}
+@media (min-width: 900px) {
+  .cards--carousel { grid-template-columns: repeat(3, 1fr); }
+}
+
+/* ---------- 09. Внутренние страницы ---------- */
+/* Проекты: фильтры сбоку на десктопе, «шторка» на телефоне */
+.projects-layout {
+  display: grid;
+  gap: 1.5rem;
+  align-items: start;
+}
+@media (min-width: 900px) {
+  .projects-layout { grid-template-columns: 220px 1fr; }
+}
+
+.filters {
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--surface);
+  padding: 0 1rem;
+}
+.filters summary {
+  cursor: pointer;
+  font-weight: 600;
+  padding: .9rem 0;
+  min-height: 44px;
+  display: flex;
+  align-items: center;
+}
+.filters[open] summary { border-bottom: 1px solid var(--border); }
+.filters__body { padding: .9rem 0 1.1rem; }
+.filters__list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: .5rem;
+}
+.filters__list button {
+  min-height: 44px;
+  padding: .45rem .9rem;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: var(--bg);
+  color: var(--text);
+  font: inherit;
+  font-size: .92rem;
+  cursor: pointer;
+}
+.filters__list button[aria-pressed="true"] {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--accent-ink);
+  font-weight: 600;
+}
+@media (min-width: 900px) {
+  .filters { position: sticky; top: 84px; }
+  .filters summary { list-style: none; }
+  .filters summary::-webkit-details-marker { display: none; }
+  .filters__list { flex-direction: column; align-items: stretch; }
+  .filters__list button { text-align: left; border-radius: var(--radius-sm); }
+}
+
+.result-count {
+  font-size: .9rem;
+  color: var(--muted);
+  margin: 0 0 1rem;
+}
+.load-more { margin-top: 1.5rem; text-align: center; }
+
+.card.is-hidden { display: none; }
+
+/* «Обо мне»: две колонки -> одна */
+.about-grid { display: grid; gap: 1.5rem; }
+.about-grid img { border-radius: var(--radius); border: 1px solid var(--border); }
+@media (min-width: 768px) {
+  .about-grid { grid-template-columns: 280px 1fr; gap: 2.5rem; align-items: start; }
+}
+
+.timeline { list-style: none; margin: 0; padding: 0; }
+.timeline li {
+  border-left: 2px solid var(--border);
+  padding: 0 0 1.35rem 1.25rem;
+  position: relative;
+}
+.timeline li::before {
+  content: "";
+  position: absolute;
+  left: -7px;
+  top: .5rem;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: var(--accent);
+}
+.timeline time {
+  display: block;
+  font-size: .85rem;
+  color: var(--muted);
+}
+
+.contact-grid { display: grid; gap: 2rem; }
+@media (min-width: 900px) {
+  .contact-grid { grid-template-columns: 1.3fr 1fr; gap: 3rem; }
+}
+.contact-list { list-style: none; margin: 0; padding: 0; }
+.contact-list li { margin-bottom: .9rem; }
+.contact-list span {
+  display: block;
+  font-size: .8rem;
+  text-transform: uppercase;
+  letter-spacing: .1em;
+  color: var(--muted);
+}
+
+/* ---------- 10. Подвал ---------- */
+.site-footer {
+  background: var(--surface);
+  border-top: 1px solid var(--border);
+  padding: 2.5rem 0 2rem;
+  margin-top: 3rem;
+}
+.footer-grid { display: grid; gap: .25rem; }
+.footer-col summary {
+  cursor: pointer;
+  font-weight: 600;
+  padding: .85rem 0;
+  min-height: 44px;
+  display: flex;
+  align-items: center;
+  border-bottom: 1px solid var(--border);
+}
+.footer-col ul {
+  list-style: none;
+  margin: 0;
+  padding: .75rem 0 1rem;
+}
+.footer-col li { margin-bottom: .45rem; }
+.footer-col a { color: var(--muted); text-decoration: none; }
+.footer-col a:hover { color: var(--accent); text-decoration: underline; }
+.colophon {
+  margin: 1.75rem 0 0;
+  font-size: .85rem;
+  color: var(--muted);
+}
+
+/* Десктоп: аккордеон разворачивается в четыре обычные колонки */
+@media (min-width: 768px) {
+  .footer-grid {
+    grid-template-columns: repeat(4, 1fr);
+    gap: 2rem;
+  }
+  .footer-col summary {
+    border-bottom: 0;
+    padding: 0 0 .6rem;
+    cursor: default;
+    list-style: none;
+    pointer-events: none;
+  }
+  .footer-col summary::-webkit-details-marker { display: none; }
+  .footer-col ul { padding-top: 0; }
+}
+
+/* ---------- 11. Доступность и печать ---------- */
+:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *,
+  *::before,
+  *::after {
+    animation-duration: .001ms !important;
+    transition-duration: .001ms !important;
+  }
+}
+
+@media print {
+  .site-header,
+  .tabbar,
+  .site-footer,
+  .filters { display: none; }
+  body { padding: 0; font-size: 12pt; }
+}

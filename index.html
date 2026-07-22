@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Портфолио — веб-разработчик</title>
+  <meta name="description" content="Учебное портфолио: адаптивный сайт на HTML и CSS, свёрстанный с нуля по собственным эскизам.">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <script>
+    // Тема применяется до отрисовки, чтобы не было «вспышки» светлого фона
+    (function () {
+      try {
+        var t = localStorage.getItem('theme');
+        if (t === 'dark' || t === 'light') { document.documentElement.setAttribute('data-theme', t); }
+      } catch (e) {}
+    }());
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Перейти к содержанию</a>
+
+  <header class="site-header">
+    <div class="container site-header__inner">
+      <a class="logo" href="index.html">
+        <span class="logo__mark" aria-hidden="true">ИФ</span>
+        Имя Фамилия
+      </a>
+
+      <nav class="nav" id="site-nav" aria-label="Основная навигация">
+        <ul class="nav__list">
+          <li><a href="index.html" aria-current="page">Главная</a></li>
+          <li><a href="projects.html">Проекты</a></li>
+          <li><a href="about.html">Обо мне</a></li>
+          <li><a href="contact.html">Контакты</a></li>
+        </ul>
+        <a class="btn" href="contact.html">Связаться</a>
+      </nav>
+
+      <div class="header-tools">
+        <button class="theme-toggle" type="button" aria-pressed="false">
+          <span class="theme-toggle__icon" aria-hidden="true">☾</span>
+          <span class="theme-toggle__text visually-hidden">Тёмная тема</span>
+        </button>
+        <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Открыть меню">
+          <span class="nav-toggle__bars" aria-hidden="true"></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- Посадочная страница: уникальный блок, которого нет на других страницах -->
+    <section class="hero">
+      <div class="container">
+        <div class="hero__grid">
+          <div class="hero__media">
+            <img src="img/hero.svg" alt="" width="1600" height="800">
+          </div>
+          <div class="hero__body">
+            <p class="eyebrow">Портфолио · программная инженерия</p>
+            <h1>Строю бэкенд и данные, которые не разваливаются</h1>
+            <p class="lede">
+              Учебный сайт-портфолио, свёрстанный с нуля на HTML и CSS: два принципиально
+              разных макета, тёмная тема и разметка, проходящая валидатор W3C без ошибок.
+            </p>
+            <div class="hero__actions">
+              <a class="btn" href="projects.html">Смотреть проекты</a>
+              <a class="btn btn--ghost" href="about.html">Обо мне</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="about-grid">
+          <img src="img/portrait.svg" alt="Портрет автора сайта" width="600" height="600">
+          <div>
+            <h2>Коротко обо мне</h2>
+            <p>
+              Учебное портфолио студента направления «Программная инженерия».
+              Здесь собраны прикладные учебные проекты: обработка данных,
+              сервис бронирования и модуль отчётности для веб-платформы.
+            </p>
+            <p>
+              Основной интерес — инженерная часть: как система ведёт себя под нагрузкой,
+              как она тестируется и как её потом сопровождать.
+            </p>
+            <ul class="tags">
+              <li>Python</li>
+              <li>FastAPI</li>
+              <li>Java</li>
+              <li>JavaScript</li>
+              <li>PostgreSQL</li>
+              <li>HTML / CSS</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--tinted">
+      <div class="container">
+        <div class="section__head">
+          <h2>Избранные проекты</h2>
+          <a href="projects.html">Все проекты →</a>
+        </div>
+
+        <ul class="cards cards--carousel">
+          <li class="card">
+            <div class="card__media">
+              <img src="img/project-1.svg" alt="Обложка проекта Прогноз по данным" width="800" height="450">
+            </div>
+            <div class="card__body">
+              <p class="card__meta">Данные и ML</p>
+              <h3><a href="projects.html">Прогноз по данным</a></h3>
+              <p>Пайплайн обработки данных и REST-API поверх него. Автотесты и честная кросс-валидация.</p>
+            </div>
+          </li>
+          <li class="card">
+            <div class="card__media">
+              <img src="img/project-2.svg" alt="Обложка проекта Бронирование столиков" width="800" height="450">
+            </div>
+            <div class="card__body">
+              <p class="card__meta">Бэкенд</p>
+              <h3><a href="projects.html">Бронирование столиков</a></h3>
+              <p>Учебный сервис бронирования: удержание мест, обновления в реальном времени.</p>
+            </div>
+          </li>
+          <li class="card">
+            <div class="card__media">
+              <img src="img/project-3.svg" alt="Обложка проекта Дашборд проектов" width="800" height="450">
+            </div>
+            <div class="card__body">
+              <p class="card__meta">Фронтенд</p>
+              <h3><a href="projects.html">Дашборд проектов</a></h3>
+              <p>Командная работа: дашборд с карточками, воронка стадий и сводная таблица.</p>
+            </div>
+          </li>
+        </ul>
+        <p class="swipe-hint">← листайте карточки →</p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <h2>Чем могу быть полезен</h2>
+        <ul class="cards">
+          <li class="card">
+            <div class="card__body">
+              <h3>Веб-приложения</h3>
+              <p>Семантическая вёрстка, адаптив от 320px, REST-API и база данных под ней.</p>
+            </div>
+          </li>
+          <li class="card">
+            <div class="card__body">
+              <h3>Работа с данными</h3>
+              <p>Очистка, воспроизводимые пайплайны, оценка качества модели без самообмана.</p>
+            </div>
+          </li>
+        </ul>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <details class="footer-col">
+          <summary>Разделы</summary>
+          <ul>
+            <li><a href="index.html">Главная</a></li>
+            <li><a href="projects.html">Проекты</a></li>
+            <li><a href="about.html">Обо мне</a></li>
+            <li><a href="contact.html">Контакты</a></li>
+          </ul>
+        </details>
+        <details class="footer-col">
+          <summary>Проекты</summary>
+          <ul>
+            <li><a href="projects.html">Прогноз по данным</a></li>
+            <li><a href="projects.html">Бронирование столиков</a></li>
+            <li><a href="projects.html">Дашборд проектов</a></li>
+          </ul>
+        </details>
+        <details class="footer-col">
+          <summary>Контакты</summary>
+          <ul>
+            <li><a href="mailto:hello@example.com">Электронная почта</a></li>
+            <li><a href="contact.html">Форма обратной связи</a></li>
+          </ul>
+        </details>
+        <details class="footer-col">
+          <summary>Ещё</summary>
+          <ul>
+            <li><a href="https://github.com/">GitHub</a></li>
+            <li><a href="about.html">Резюме</a></li>
+          </ul>
+        </details>
+      </div>
+      <p class="colophon">© 2026 Имя Фамилия. Сайт свёрстан вручную на HTML и CSS.</p>
+    </div>
+  </footer>
+
+  <nav class="tabbar" aria-label="Быстрая навигация">
+    <a href="index.html" aria-current="page">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 11l9-8 9 8v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>
+      Главная
+    </a>
+    <a href="projects.html">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18"/></svg>
+      Проекты
+    </a>
+    <a href="about.html">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></svg>
+      Обо мне
+    </a>
+    <a href="contact.html">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg>
+      Контакты
+    </a>
+  </nav>
+
+  <script src="js/main.js"></script>
+</body>
+</html>

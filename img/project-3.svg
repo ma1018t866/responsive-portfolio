@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" width="800" height="450" role="img" aria-label="Investment Platform">
+  <defs>
+    <linearGradient id="g12" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="hsl(265,62%,38%)"/>
+      <stop offset="1" stop-color="hsl(303,58%,58%)"/>
+    </linearGradient>
+    <clipPath id="c12"><rect width="800" height="450"/></clipPath>
+  </defs>
+  <g clip-path="url(#c12)">
+    <rect width="800" height="450" fill="url(#g12)"/>
+    <circle cx="445" cy="97" r="222" fill="hsl(85,45%,72%)" opacity="0.21"/>
+    <rect x="318" y="33" width="302" height="151" rx="37" fill="hsl(303,58%,58%)" opacity="0.1"/>
+    <path d="M343 207 l124 62 l-62 124 z" fill="#ffffff" opacity="0.23"/>
+    <circle cx="431" cy="313" r="207" fill="hsl(85,45%,72%)" opacity="0.15"/>
+    <rect x="-39" y="298" width="426" height="213" rx="53" fill="hsl(303,58%,58%)" opacity="0.13"/>
+    <path d="M410 148 l95 47 l-47 95 z" fill="#ffffff" opacity="0.17"/>
+    <circle cx="175" cy="-10" r="201" fill="hsl(85,45%,72%)" opacity="0.26"/>
+  </g>
+</svg>

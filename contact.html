@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Контакты — портфолио</title>
+  <meta name="description" content="Форма обратной связи с проверкой полей и другие способы связи.">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <script>
+    (function () {
+      try {
+        var t = localStorage.getItem('theme');
+        if (t === 'dark' || t === 'light') { document.documentElement.setAttribute('data-theme', t); }
+      } catch (e) {}
+    }());
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Перейти к содержанию</a>
+
+  <header class="site-header">
+    <div class="container site-header__inner">
+      <a class="logo" href="index.html">
+        <span class="logo__mark" aria-hidden="true">ИФ</span>
+        Имя Фамилия
+      </a>
+
+      <nav class="nav" id="site-nav" aria-label="Основная навигация">
+        <ul class="nav__list">
+          <li><a href="index.html">Главная</a></li>
+          <li><a href="projects.html">Проекты</a></li>
+          <li><a href="about.html">Обо мне</a></li>
+          <li><a href="contact.html" aria-current="page">Контакты</a></li>
+        </ul>
+        <a class="btn" href="contact.html">Связаться</a>
+      </nav>
+
+      <div class="header-tools">
+        <button class="theme-toggle" type="button" aria-pressed="false">
+          <span class="theme-toggle__icon" aria-hidden="true">☾</span>
+          <span class="theme-toggle__text visually-hidden">Тёмная тема</span>
+        </button>
+        <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Открыть меню">
+          <span class="nav-toggle__bars" aria-hidden="true"></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <div class="container">
+      <nav class="breadcrumbs" aria-label="Вы находитесь здесь">
+        <ol>
+          <li><a href="index.html"><span class="crumb-short">‹ Главная</span><span class="crumb-full">Главная</span></a></li>
+          <li class="crumb-full" aria-current="page">Контакты</li>
+        </ol>
+      </nav>
+    </div>
+
+    <section class="section">
+      <div class="container">
+        <h1>Контакты</h1>
+        <p class="lede">
+          Форма ниже показывает проверку полей на стороне браузера: подсказки об ошибках,
+          подсветку проблемного поля и подтверждение отправки в модальном окне.
+        </p>
+
+        <div class="contact-grid">
+          <form id="contact-form" novalidate>
+            <h2>Форма обратной связи</h2>
+
+            <div class="field">
+              <label for="name">Имя</label>
+              <input type="text" id="name" name="name" autocomplete="name" required>
+              <span class="error" id="name-error" role="alert"></span>
+            </div>
+
+            <div class="field">
+              <label for="email">Электронная почта</label>
+              <span class="hint" id="email-hint">Например: name@example.com</span>
+              <input type="email" id="email" name="email" autocomplete="email" aria-describedby="email-hint" required>
+              <span class="error" id="email-error" role="alert"></span>
+            </div>
+
+            <div class="field">
+              <label for="topic">Тема обращения</label>
+              <select id="topic" name="topic" required>
+                <option value="">— выберите тему —</option>
+                <option value="job">Работа или стажировка</option>
+                <option value="project">Вопрос по проекту</option>
+                <option value="study">Учёба и совместные задания</option>
+                <option value="other">Другое</option>
+              </select>
+              <span class="error" id="topic-error" role="alert"></span>
+            </div>
+
+            <div class="field">
+              <label for="message">Сообщение</label>
+              <span class="hint" id="message-hint">Минимум 20 символов — так проще понять контекст.</span>
+              <textarea id="message" name="message" minlength="20" aria-describedby="message-hint" required></textarea>
+              <span class="error" id="message-error" role="alert"></span>
+            </div>
+
+            <div class="field field--check">
+              <input type="checkbox" id="consent" name="consent" required>
+              <label for="consent">Согласен(-на) на обработку указанных данных для ответа на обращение.</label>
+            </div>
+            <span class="error" id="consent-error" role="alert"></span>
+
+            <button class="btn btn--block" type="submit">Отправить сообщение</button>
+          </form>
+
+          <aside>
+            <h2>Другие способы</h2>
+            <ul class="contact-list">
+              <li>
+                <span>Почта</span>
+                <a href="mailto:hello@example.com">hello@example.com</a>
+              </li>
+              <li>
+                <span>Учебное заведение</span>
+                Университет, направление «Программная инженерия»
+              </li>
+              <li>
+                <span>Код проектов</span>
+                <a href="https://github.com/">GitHub</a>
+              </li>
+            </ul>
+            <p class="colophon">
+              Форма учебная: данные никуда не отправляются, обработка происходит
+              прямо в браузере.
+            </p>
+          </aside>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <dialog id="sent-dialog" aria-labelledby="dialog-title">
+    <h2 id="dialog-title">Сообщение отправлено</h2>
+    <p>Спасибо! Это учебная демонстрация, поэтому письмо никуда не ушло — но проверка полей отработала как надо.</p>
+    <button class="btn" type="button" id="dialog-close">Закрыть</button>
+  </dialog>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <details class="footer-col">
+          <summary>Разделы</summary>
+          <ul>
+            <li><a href="index.html">Главная</a></li>
+            <li><a href="projects.html">Проекты</a></li>
+            <li><a href="about.html">Обо мне</a></li>
+            <li><a href="contact.html">Контакты</a></li>
+          </ul>
+        </details>
+        <details class="footer-col">
+          <summary>Проекты</summary>
+          <ul>
+            <li><a href="projects.html">Прогноз по данным</a></li>
+            <li><a href="projects.html">Бронирование столиков</a></li>
+            <li><a href="projects.html">Дашборд проектов</a></li>
+          </ul>
+        </details>
+        <details class="footer-col">
+          <summary>Контакты</summary>
+          <ul>
+            <li><a href="mailto:hello@example.com">Электронная почта</a></li>
+            <li><a href="contact.html">Форма обратной связи</a></li>
+          </ul>
+        </details>
+        <details class="footer-col">
+          <summary>Ещё</summary>
+          <ul>
+            <li><a href="https://github.com/">GitHub</a></li>
+            <li><a href="about.html">Резюме</a></li>
+          </ul>
+        </details>
+      </div>
+      <p class="colophon">© 2026 Имя Фамилия. Сайт свёрстан вручную на HTML и CSS.</p>
+    </div>
+  </footer>
+
+  <nav class="tabbar" aria-label="Быстрая навигация">
+    <a href="index.html">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 11l9-8 9 8v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>
+      Главная
+    </a>
+    <a href="projects.html">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18"/></svg>
+      Проекты
+    </a>
+    <a href="about.html">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></svg>
+      Обо мне
+    </a>
+    <a href="contact.html" aria-current="page">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg>
+      Контакты
+    </a>
+  </nav>
+
+  <script src="js/main.js"></script>
+</body>
+</html>

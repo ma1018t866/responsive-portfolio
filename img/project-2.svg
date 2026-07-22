@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" width="800" height="450" role="img" aria-label="TableBook">
+  <defs>
+    <linearGradient id="g11" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="hsl(25,62%,38%)"/>
+      <stop offset="1" stop-color="hsl(63,58%,58%)"/>
+    </linearGradient>
+    <clipPath id="c11"><rect width="800" height="450"/></clipPath>
+  </defs>
+  <g clip-path="url(#c11)">
+    <rect width="800" height="450" fill="url(#g11)"/>
+    <circle cx="423" cy="403" r="197" fill="hsl(205,45%,72%)" opacity="0.27"/>
+    <rect x="759" y="198" width="338" height="169" rx="42" fill="hsl(63,58%,58%)" opacity="0.2"/>
+    <path d="M561 57 l101 50 l-50 101 z" fill="#ffffff" opacity="0.26"/>
+    <circle cx="447" cy="282" r="211" fill="hsl(205,45%,72%)" opacity="0.26"/>
+    <rect x="56" y="188" width="262" height="131" rx="32" fill="hsl(63,58%,58%)" opacity="0.13"/>
+    <path d="M511 374 l231 115 l-115 231 z" fill="#ffffff" opacity="0.23"/>
+    <circle cx="569" cy="162" r="169" fill="hsl(205,45%,72%)" opacity="0.23"/>
+  </g>
+</svg>
